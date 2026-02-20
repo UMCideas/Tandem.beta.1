@@ -1,0 +1,659 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-primary: #E50914;
+  --color-primary-hover: #c11119;
+  --color-background-dark: #000000;
+  --color-surface-dark: #141414;
+  --color-surface-darker: #0b0b0b;
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+body {
+  @apply bg-background-dark text-white font-sans antialiased selection:bg-primary selection:text-white;
+}
+
+.glass-panel {
+  @apply bg-surface-dark/90 border border-white/10 backdrop-blur-md;
+}
+
+.text-glow {
+  text-shadow: 0 0 30px rgba(229, 9, 20, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-800 rounded-full hover:bg-primary transition-colors;
+}
+
+/* ========================================
+   OLD CRT TELEVISION EFFECTS
+   ======================================== */
+
+/* --- BRUTAL RGB Glitch (extreme color channel separation) --- */
+@keyframes glitch-anim-1 {
+  0% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translate(-15px, 4px) skewX(-5deg);
+  }
+
+  5% {
+    clip-path: inset(2% 0 85% 0);
+    transform: translate(20px, -2px) skewX(8deg);
+  }
+
+  10% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(-8px, 6px) skewX(-3deg);
+  }
+
+  15% {
+    clip-path: inset(15% 0 40% 0);
+    transform: translate(12px, -8px) skewX(6deg);
+  }
+
+  20% {
+    clip-path: inset(55% 0 10% 0);
+    transform: translate(-18px, 3px) skewX(-7deg);
+  }
+
+  25% {
+    clip-path: inset(30% 0 60% 0);
+    transform: translate(6px, -5px) skewX(4deg);
+  }
+
+  30% {
+    clip-path: inset(65% 0 5% 0);
+    transform: translate(-14px, 7px) skewX(-6deg);
+  }
+
+  35% {
+    clip-path: inset(8% 0 75% 0);
+    transform: translate(20px, -3px) skewX(8deg);
+  }
+
+  40% {
+    clip-path: inset(80% 0 2% 0);
+    transform: translate(-10px, 5px) skewX(-4deg);
+  }
+
+  45% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(16px, -6px) skewX(5deg);
+  }
+
+  50% {
+    clip-path: inset(45% 0 20% 0);
+    transform: translate(-20px, 4px) skewX(-8deg);
+  }
+
+  55% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(12px, -4px) skewX(6deg);
+  }
+
+  60% {
+    clip-path: inset(5% 0 85% 0);
+    transform: translate(-16px, 8px) skewX(-5deg);
+  }
+
+  65% {
+    clip-path: inset(88% 0 3% 0);
+    transform: translate(8px, -7px) skewX(3deg);
+  }
+
+  70% {
+    clip-path: inset(35% 0 35% 0);
+    transform: translate(-14px, 2px) skewX(-7deg);
+  }
+
+  75% {
+    clip-path: inset(50% 0 15% 0);
+    transform: translate(18px, -5px) skewX(6deg);
+  }
+
+  80% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-12px, 6px) skewX(-4deg);
+  }
+
+  85% {
+    clip-path: inset(75% 0 8% 0);
+    transform: translate(15px, -3px) skewX(7deg);
+  }
+
+  90% {
+    clip-path: inset(25% 0 55% 0);
+    transform: translate(-20px, 5px) skewX(-6deg);
+  }
+
+  95% {
+    clip-path: inset(60% 0 12% 0);
+    transform: translate(10px, -8px) skewX(4deg);
+  }
+
+  100% {
+    clip-path: inset(42% 0 28% 0);
+    transform: translate(-8px, 3px) skewX(-3deg);
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% {
+    clip-path: inset(25% 0 40% 0);
+    transform: translate(14px, -4px) skewX(6deg);
+  }
+
+  5% {
+    clip-path: inset(85% 0 5% 0);
+    transform: translate(-20px, 6px) skewX(-8deg);
+  }
+
+  10% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(8px, -7px) skewX(4deg);
+  }
+
+  15% {
+    clip-path: inset(70% 0 8% 0);
+    transform: translate(-15px, 3px) skewX(-5deg);
+  }
+
+  20% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translate(18px, -2px) skewX(7deg);
+  }
+
+  25% {
+    clip-path: inset(5% 0 80% 0);
+    transform: translate(-12px, 8px) skewX(-6deg);
+  }
+
+  30% {
+    clip-path: inset(55% 0 15% 0);
+    transform: translate(16px, -5px) skewX(5deg);
+  }
+
+  35% {
+    clip-path: inset(90% 0 2% 0);
+    transform: translate(-10px, 4px) skewX(-3deg);
+  }
+
+  40% {
+    clip-path: inset(20% 0 55% 0);
+    transform: translate(20px, -6px) skewX(8deg);
+  }
+
+  45% {
+    clip-path: inset(75% 0 5% 0);
+    transform: translate(-14px, 7px) skewX(-7deg);
+  }
+
+  50% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(12px, -3px) skewX(4deg);
+  }
+
+  55% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(-18px, 5px) skewX(-6deg);
+  }
+
+  60% {
+    clip-path: inset(8% 0 75% 0);
+    transform: translate(15px, -8px) skewX(5deg);
+  }
+
+  65% {
+    clip-path: inset(45% 0 25% 0);
+    transform: translate(-8px, 2px) skewX(-4deg);
+  }
+
+  70% {
+    clip-path: inset(80% 0 3% 0);
+    transform: translate(20px, -4px) skewX(7deg);
+  }
+
+  75% {
+    clip-path: inset(15% 0 65% 0);
+    transform: translate(-16px, 6px) skewX(-8deg);
+  }
+
+  80% {
+    clip-path: inset(50% 0 18% 0);
+    transform: translate(10px, -5px) skewX(3deg);
+  }
+
+  85% {
+    clip-path: inset(35% 0 35% 0);
+    transform: translate(-14px, 3px) skewX(-5deg);
+  }
+
+  90% {
+    clip-path: inset(65% 0 12% 0);
+    transform: translate(18px, -7px) skewX(6deg);
+  }
+
+  95% {
+    clip-path: inset(3% 0 88% 0);
+    transform: translate(-12px, 8px) skewX(-4deg);
+  }
+
+  100% {
+    clip-path: inset(95% 0 1% 0);
+    transform: translate(6px, -2px) skewX(5deg);
+  }
+}
+
+/* --- Subtle Continuous Screen Shift --- */
+@keyframes continuous-subtle-glitch {
+  0% {
+    transform: translate(0, 0) scale(1.05);
+  }
+
+  25% {
+    transform: translate(-2px, 1px) scale(1.052);
+  }
+
+  50% {
+    transform: translate(1px, -1px) scale(1.048);
+  }
+
+  75% {
+    transform: translate(2px, 2px) scale(1.051);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1.05);
+  }
+}
+
+/* --- Scale/Descale Glitch (rapid background zoom) --- */
+@keyframes bg-scale-glitch {
+  0% {
+    transform: scale(1.02);
+  }
+
+  20% {
+    transform: scale(1.15);
+  }
+
+  30% {
+    transform: scale(0.98);
+  }
+
+  40% {
+    transform: scale(1.08);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  60% {
+    transform: scale(0.95);
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+
+  80% {
+    transform: scale(1.05);
+  }
+
+  90% {
+    transform: scale(1.18);
+  }
+
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+/* --- Intense Light Flash (broken screen spark) --- */
+@keyframes screen-flash {
+  0% {
+    opacity: 0;
+    background-color: transparent;
+  }
+
+  20% {
+    opacity: 0.8;
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+
+  25% {
+    opacity: 0;
+    background-color: transparent;
+  }
+
+  60% {
+    opacity: 0;
+    background-color: transparent;
+  }
+
+  65% {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  70% {
+    opacity: 0;
+    background-color: transparent;
+  }
+
+  100% {
+    opacity: 0;
+    background-color: transparent;
+  }
+}
+
+/* --- Screen Shake (applied to whole hero during glitch) --- */
+@keyframes screen-shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  10% {
+    transform: translate(-4px, 3px) rotate(-0.5deg);
+  }
+
+  20% {
+    transform: translate(6px, -2px) rotate(0.3deg);
+  }
+
+  30% {
+    transform: translate(-3px, -4px) rotate(-0.3deg);
+  }
+
+  40% {
+    transform: translate(5px, 2px) rotate(0.5deg);
+  }
+
+  50% {
+    transform: translate(-6px, -1px) rotate(-0.2deg);
+  }
+
+  60% {
+    transform: translate(3px, 4px) rotate(0.4deg);
+  }
+
+  70% {
+    transform: translate(-5px, -3px) rotate(-0.4deg);
+  }
+
+  80% {
+    transform: translate(4px, 1px) rotate(0.2deg);
+  }
+
+  90% {
+    transform: translate(-2px, 3px) rotate(-0.3deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.glitch-shake {
+  animation: screen-shake 0.15s infinite linear;
+}
+
+.bg-rapid-scale {
+  animation: bg-scale-glitch 0.2s infinite ease-in-out alternate;
+}
+
+.bg-continuous-glitch {
+  animation: continuous-subtle-glitch 4s infinite linear;
+}
+
+.flash-active {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  /* Above background, below scanlines */
+  pointer-events: none;
+  animation: screen-flash 0.4s infinite linear;
+  mix-blend-mode: overlay;
+}
+
+/* --- Static Noise --- */
+@keyframes noise {
+
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+
+  10% {
+    background-position: -5% -10%;
+  }
+
+  20% {
+    background-position: -15% 5%;
+  }
+
+  30% {
+    background-position: 7% -25%;
+  }
+
+  40% {
+    background-position: 20% 25%;
+  }
+
+  50% {
+    background-position: -25% 10%;
+  }
+
+  60% {
+    background-position: 15% 5%;
+  }
+
+  70% {
+    background-position: 0% 15%;
+  }
+
+  80% {
+    background-position: 25% 35%;
+  }
+
+  90% {
+    background-position: -10% 10%;
+  }
+}
+
+/* --- CRT Scanline Flicker --- */
+@keyframes scanline-move {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* --- CRT Screen Flicker --- */
+@keyframes crt-flicker {
+  0% {
+    opacity: 0.97;
+  }
+
+  5% {
+    opacity: 0.95;
+  }
+
+  10% {
+    opacity: 0.98;
+  }
+
+  15% {
+    opacity: 0.92;
+  }
+
+  20% {
+    opacity: 0.97;
+  }
+
+  50% {
+    opacity: 0.96;
+  }
+
+  80% {
+    opacity: 0.98;
+  }
+
+  85% {
+    opacity: 0.93;
+  }
+
+  90% {
+    opacity: 0.97;
+  }
+
+  95% {
+    opacity: 0.94;
+  }
+
+  100% {
+    opacity: 0.98;
+  }
+}
+
+/* --- VHS Horizontal Tracking Bar --- */
+@keyframes vhs-tracking {
+  0% {
+    top: -10%;
+  }
+
+  100% {
+    top: 110%;
+  }
+}
+
+/* --- Glitch Container --- */
+.glitch-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- BRUTAL RGB Split Glitch Layers --- */
+.glitch-active::before,
+.glitch-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+}
+
+.glitch-active::before {
+  animation: glitch-anim-1 0.08s infinite linear alternate-reverse;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  filter: saturate(3) hue-rotate(120deg) brightness(1.5) contrast(1.3);
+}
+
+.glitch-active::after {
+  animation: glitch-anim-2 0.06s infinite linear alternate-reverse;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  filter: saturate(3) hue-rotate(-120deg) brightness(1.5) contrast(1.3);
+}
+
+/* --- CRT Scanlines Overlay (always visible) --- */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.45) 2px,
+      rgba(0, 0, 0, 0.45) 4px);
+  animation: scanline-move 0.12s steps(2) infinite;
+}
+
+/* --- CRT Phosphor RGB Sub-pixel Effect --- */
+.crt-phosphor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(to right,
+      rgba(255, 0, 0, 0.03) 0px,
+      rgba(0, 255, 0, 0.03) 1px,
+      rgba(0, 0, 255, 0.03) 2px,
+      transparent 3px);
+  mix-blend-mode: overlay;
+}
+
+/* --- VHS Tracking Line --- */
+.vhs-tracking {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 12%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 20%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 80%,
+      transparent 100%);
+  animation: vhs-tracking 6s linear infinite;
+  mix-blend-mode: overlay;
+}
+
+/* --- Screen Vignette (dark edges like old CRT) --- */
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.35) 85%,
+      rgba(0, 0, 0, 0.65) 100%);
+}
+
+/* --- CRT Screen Flicker (applied to the whole hero) --- */
+.crt-screen {
+  animation: crt-flicker 0.15s steps(3) infinite;
+}
+
+/* --- TV Static Noise --- */
+.tv-noise {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: noise 0.3s steps(8) infinite;
+  mix-blend-mode: overlay;
+}
